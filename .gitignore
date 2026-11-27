@@ -3,6 +3,7 @@ node_modules/
 
 # Risultato della costruzione (Vite, service worker)
 dist/
+dist-demo/
 dev-dist/
 .svelte-kit/
 *.tsbuildinfo

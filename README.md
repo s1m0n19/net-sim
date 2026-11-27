@@ -236,6 +236,18 @@ Durante lo sviluppo l'indirizzo può aprire un esempio e mettere la rete in una 
 | `npm run build` | Produce il sito statico nella cartella `dist/` |
 | `npm run test:e2e` | Costruisce il sito e ne prova i percorsi principali in un browser vero, Chromium. La prima volta serve `npx playwright install chromium` |
 | `npm run test:e2e:browser` | Gli stessi percorsi in Chromium, Firefox e WebKit (il motore di Safari). La prima volta serve `npx playwright install` |
+| `npm run dev:demo` | Avvia le demo per l'open day su http://localhost:5174 |
+| `npm run build:demo` | Produce le tre demo in `dist-demo/`, ciascuna in un unico file HTML, nel tema scuro e in quello chiaro |
+
+## Demo per l'open day
+
+In `demo/` ci sono tre pagine da proiettare o da lasciare su un PC durante l'open day. Sono separate dall'app e volutamente diverse nell'aspetto, ma il traffico che mostrano lo calcola il motore di net-sim:
+
+- **La storia** (`storia.html`, per un proiettore 4:3): un film di circa due minuti e mezzo in sei scene, che riparte da capo all'infinito. Mostra una LAN con ARP e ping, un pacchetto aperto livello per livello, un router, VLAN e trunk, una tempesta di broadcast e, alla fine, la scuola con il codice QR.
+- **La rete viva** (`rete-viva.html`, per un proiettore 4:3): una rete che si costruisce da sola e si riempie di ping tra computer qualsiasi. Ogni tanto si stacca un cavo; dopo due minuti e mezzo la rete si dissolve e rinasce con un'altra forma.
+- **La postazione** (`postazione.html`, per un PC con mouse o schermo tattile): i visitatori mandano ping, tagliano cavi, spengono dispositivi e scatenano una tempesta, mentre una riga in basso racconta che cosa succede. Se nessuno la tocca per 35 secondi, gioca da sola e invita a provare.
+
+Ogni demo ha due temi: scuro (il primo) e chiaro. In sviluppo si sceglie il chiaro aggiungendo `?tema=chiaro` all'indirizzo. `npm run build:demo` produce un file per ciascuna demo e per ciascun tema (`storia.html` e `storia-chiaro.html`, e così via), con dentro caratteri e logo: si apre con un doppio clic, anche su un PC senza internet. Con il tasto F si passa a schermo intero (nelle due da proiettare basta anche un doppio clic). Nome, logo e sito della scuola, a cui porta il codice QR, si cambiano in [demo/shared/brand.ts](demo/shared/brand.ts); il logo è in `demo/assets/`, bianco per il tema scuro (`logo.png`) e scuro per quello chiaro (`logo-scuro.png`).
 
 ## Come è fatto
 

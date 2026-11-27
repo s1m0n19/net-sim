@@ -10,7 +10,9 @@
     "test": "vitest run",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test:e2e": "playwright test --project=chromium",
-    "test:e2e:browser": "playwright test"
+    "test:e2e:browser": "playwright test",
+    "dev:demo": "vite --config demo/vite.config.ts",
+    "build:demo": "node demo/build.mjs"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

@@ -62,6 +62,7 @@ net-sim/
 ├── CLAUDE.md                  regole di lavoro per Claude Code
 ├── wrangler.jsonc             come Cloudflare pubblica il sito e le anteprime (D-99)
 ├── docs/                      questa documentazione
+├── demo/                      le tre demo per l'open day (storia, rete viva, postazione), fuori dall'app: usano il motore, non l'interfaccia (D-175)
 ├── examples/                  reti di esempio: due-pc, lan-switch, anello-switch, due-lan-router, tre-reti-due-router, vlan-due-gruppi, vlan-esercitazione, trunk-due-switch, trunk-esercitazione (guida per il docente in docs/esercitazioni.md)
 ├── src/
 │   ├── main.ts                avvio della pagina
