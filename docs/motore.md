@@ -1,6 +1,6 @@
 # Motore di simulazione
 
-**Stato:** descrive il codice al 19 ottobre 2026. Le parti non ancora realizzate sono raccolte nella sezione "Previsto".
+**Stato:** descrive il codice al 18 dicembre 2026, con le sottointerfacce dei router della fase L3-1A. Le parti non ancora realizzate sono raccolte nella sezione "Previsto".
 
 Il motore è la parte dell'app che fa funzionare la rete: decide che cosa fa un dispositivo quando riceve un frame, tiene le tabelle, fa scorrere il tempo. Non disegna nulla. Sta in `src/engine/` e non dipende da altro (vedi [architettura.md](architettura.md)).
 
