@@ -10,6 +10,7 @@
   import { FILE_EXTENSION, session } from "../session.svelte";
   import Icon from "../theme/Icon.svelte";
   import DiscardDialog from "./DiscardDialog.svelte";
+  import FileNameDialog from "./FileNameDialog.svelte";
   import Menu, { type MenuItem } from "./Menu.svelte";
   import { exportImage } from "../topology/export-image";
 
@@ -21,6 +22,9 @@
   // risposta. Una alla volta: finché c'è, Nuova rete e Apri rete non
   // fanno nulla.
   let asking = $state<{ action: "new" | "open"; resolve: (discard: boolean) => void } | null>(null);
+  // Il nome del file chiesto da Salva con nome, se lo si sta chiedendo:
+  // il nome proposto, e a chi dare la risposta.
+  let naming = $state<{ name: string; resolve: (name: string | null) => void } | null>(null);
   let projectMenu: HTMLElement | undefined = $state();
 
   // Prima di buttare via una rete con modifiche non salvate si chiede
@@ -62,15 +66,18 @@
   // Salva scrive nel file da cui la rete viene, se c'è. Salva con nome
   // chiede sempre dove, e da lì in poi il file della rete è quello nuovo.
   async function save(askWhere = false) {
-    if (session.isEmpty()) return;
-    const draft = session.draftSave();
+    if (session.isEmpty() || naming !== null) return;
     let name = session.fileName ?? "rete";
     if (askWhere && !canChooseWhereToSave()) {
-      // Dove il file si può solo scaricare, il nome si chiede qui.
-      const typed = window.prompt("Nome del file", name)?.trim();
-      if (!typed) return;
-      name = typed.replace(/(\.netsim)?\.json$/i, "");
+      // Dove il file si può solo scaricare, il nome si chiede con il
+      // dialogo dell'app (D-176).
+      const typed = await askName(name);
+      if (typed === null) return;
+      name = typed;
     }
+    // La bozza si prende dopo la risposta: è la rete che si vede quando si
+    // preme Salva.
+    const draft = session.draftSave();
     try {
       const saved = await writeNetworkFile(draft.text, `${name}${FILE_EXTENSION}`, askWhere ? null : handle);
       if (saved === null) return;
@@ -79,6 +86,16 @@
     } catch {
       session.notice = "Non è stato possibile salvare il file.";
     }
+  }
+
+  function askName(proposed: string): Promise<string | null> {
+    return new Promise((resolve) => (naming = { name: proposed, resolve }));
+  }
+
+  function answerName(name: string | null) {
+    const resolve = naming?.resolve;
+    naming = null;
+    resolve?.(name);
   }
 
   // Esporta il disegno come immagine PNG (ED-8, D-119): sempre con il tema
@@ -180,6 +197,14 @@
 </script>
 
 <svelte:window onkeydown={onKey} onbeforeunload={onLeave} />
+
+{#if naming !== null}
+  <FileNameDialog
+    name={naming.name}
+    onanswer={answerName}
+    fallbackFocus={() => projectMenu?.querySelector<HTMLElement>("button") ?? null}
+  />
+{/if}
 
 {#if asking !== null}
   <DiscardDialog

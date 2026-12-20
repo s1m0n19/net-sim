@@ -3,7 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type Download, type Locator, type Page } from "@playwright/test";
 
 /** Il contenuto di una delle reti di esempio del repository. */
 export function exampleFile(name: string): string {
@@ -30,6 +30,20 @@ export async function openApp(page: Page): Promise<void> {
 export async function projectCommand(page: Page, label: string): Promise<void> {
   await page.getByRole("button", { name: "Progetto" }).click();
   await page.getByRole("menuitem", { name: label }).click();
+}
+
+/**
+ * Salva con nome dove il browser sa solo scaricare (come nei test, che
+ * spengono la finestra di Chrome): scrive il nome nel dialogo dell'app
+ * (D-176), preme Salva e restituisce lo scaricamento.
+ */
+export async function saveAsDownload(page: Page, name: string): Promise<Download> {
+  const download = page.waitForEvent("download");
+  await projectCommand(page, "Salva con nome…");
+  const dialog = page.getByRole("dialog", { name: "Salva con nome" });
+  await dialog.getByLabel("Nome del file").fill(name);
+  await dialog.getByRole("button", { name: "Salva" }).click();
+  return download;
 }
 
 /** Apre un file di rete con Apri rete, nel menu Progetto. */

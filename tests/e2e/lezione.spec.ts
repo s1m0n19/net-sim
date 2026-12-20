@@ -10,9 +10,9 @@ import {
   device,
   exampleFile,
   fillField,
+  saveAsDownload,
   openApp,
   openNetwork,
-  projectCommand,
   sidePanel,
   terminal,
   typeCommand,
@@ -95,10 +95,7 @@ test("la lezione su ARP e ping si svolge senza uscire dall'app", async ({ page }
   await clickDrawing(page, 0.5, 0.1);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Presenta" })).toBeVisible();
-  page.once("dialog", (dialog) => dialog.accept("lezione-modificata"));
-  const download = page.waitForEvent("download");
-  await projectCommand(page, "Salva con nome…");
-  const saved = await download;
+  const saved = await saveAsDownload(page, "lezione-modificata");
   expect(saved.suggestedFilename()).toBe("lezione-modificata.netsim.json");
 
   const file = JSON.parse(readFileSync(await saved.path(), "utf-8"));

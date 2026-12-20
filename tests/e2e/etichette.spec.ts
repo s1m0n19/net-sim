@@ -18,6 +18,7 @@ import {
   openNetwork,
   presentationZoom,
   projectCommand,
+  saveAsDownload,
   textBox,
   treeNetwork,
 } from "./helpers";
@@ -163,10 +164,7 @@ test("trascinando un PC il nome dello switch non salta; si aggiorna quando lo si
 
 test("salvata e riaperta la rete ha gli stessi lati, e il file non li contiene", async ({ page }) => {
   await openTree(page);
-  page.once("dialog", (dialog) => dialog.accept("albero-salvato"));
-  const download = page.waitForEvent("download");
-  await projectCommand(page, "Salva con nome…");
-  const stream = await (await download).createReadStream();
+  const stream = await (await saveAsDownload(page, "albero-salvato")).createReadStream();
   const chunks: Buffer[] = [];
   for await (const chunk of stream) chunks.push(Buffer.from(chunk as Buffer));
   const text = Buffer.concat(chunks).toString("utf8");

@@ -8,7 +8,7 @@
 // vede su quale file va il salvataggio dopo una conferma annullata.
 
 import { expect, test, type Page } from "@playwright/test";
-import { clickDrawing, device, exampleFile, openApp, projectCommand } from "./helpers";
+import { clickDrawing, device, exampleFile, openApp, openNetwork, projectCommand } from "./helpers";
 
 interface FileLog {
   // L'evento in corso quando si è aperta la finestra dei file: dopo
@@ -286,6 +286,76 @@ test.describe("senza la finestra dei file di Chrome ed Edge (Firefox, Safari)", 
     await pickWithInput(page, "rotto.json", "non è json");
     await expect(page.getByRole("alert")).toContainText("Il file non si può aprire");
     await expect(dialog(page)).toHaveCount(0);
+    await expect(page.locator("g.device")).toHaveCount(5);
+  });
+});
+
+// Dove il file si può solo scaricare, Salva con nome chiede il nome con un
+// dialogo dell'app al posto della finestrella del browser (D-176).
+test.describe("Salva con nome dove il browser sa solo scaricare", () => {
+  const naming = (page: Page) => page.getByRole("dialog", { name: "Salva con nome" });
+  const nameField = (page: Page) => naming(page).getByLabel("Nome del file");
+  const saveButton = (page: Page) => naming(page).getByRole("button", { name: "Salva" });
+
+  test.beforeEach(async ({ page }) => {
+    await openApp(page);
+    await openNetwork(page, "lan.netsim.json", exampleFile("lan-switch"));
+    await expect(device(page, "PC1")).toBeVisible();
+    await addPc(page);
+  });
+
+  test("propone il nome della rete, selezionato; un nome nuovo, anche con l'estensione, scarica quel file", async ({ page }) => {
+    const nativeDialogs: string[] = [];
+    page.on("dialog", (native) => {
+      nativeDialogs.push(native.type());
+      void native.dismiss();
+    });
+    await projectCommand(page, "Salva con nome…");
+    await expect(nameField(page)).toBeFocused();
+    await expect(nameField(page)).toHaveValue("lan");
+    expect(await nameField(page).evaluate((input: HTMLInputElement) => input.value.slice(input.selectionStart!, input.selectionEnd!))).toBe("lan");
+    await expect(naming(page)).toContainText(".netsim.json");
+
+    // Scrivendo si sostituisce il nome; Invio salva.
+    const download = page.waitForEvent("download");
+    await page.keyboard.type("lan-copia.netsim.json");
+    await page.keyboard.press("Enter");
+    expect((await download).suggestedFilename()).toBe("lan-copia.netsim.json");
+    await expect(naming(page)).toHaveCount(0);
+    await expect(page.getByText("lan-copia", { exact: true })).toBeVisible();
+    await expect(unsaved(page)).toHaveCount(0);
+    expect(nativeDialogs).toEqual([]);
+  });
+
+  test("con il campo vuoto Salva non si preme; Annulla ed Esc non salvano e il fuoco torna al menu", async ({ page }) => {
+    let downloads = 0;
+    page.on("download", () => downloads++);
+    await projectCommand(page, "Salva con nome…");
+    await nameField(page).fill("   ");
+    await expect(saveButton(page)).toBeDisabled();
+    await nameField(page).press("Enter");
+    await expect(naming(page)).toBeVisible();
+
+    await naming(page).getByRole("button", { name: "Annulla" }).click();
+    await expect(naming(page)).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Progetto" })).toBeFocused();
+
+    await page.keyboard.press("Control+Shift+S");
+    await expect(naming(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(naming(page)).toHaveCount(0);
+    await expect(unsaved(page)).toBeVisible();
+    expect(downloads).toBe(0);
+  });
+
+  test("mentre il dialogo è aperto, le scorciatoie della pagina non reagiscono", async ({ page }) => {
+    await projectCommand(page, "Salva con nome…");
+    await nameField(page).fill("prova");
+    // Ctrl+Z annullerebbe il PC aggiunto; Ctrl+S salverebbe.
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("Control+s");
+    await expect(naming(page)).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect(page.locator("g.device")).toHaveCount(5);
   });
 });
