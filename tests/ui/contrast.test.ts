@@ -15,10 +15,25 @@ function colorsOf(block: RegExp): Record<string, string> {
   return Object.fromEntries([...body.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
 }
 
-const THEMES = {
-  chiaro: colorsOf(/:root \{([\s\S]*?)\n\}/),
-  scuro: colorsOf(/:root\[data-theme="dark"\] \{([\s\S]*?)\n\}/),
-};
+const LIGHT = /:root \{([\s\S]*?)\n\}/;
+const DARK = /:root\[data-theme="dark"\] \{([\s\S]*?)\n\}/;
+const DARK_FROM_SYSTEM = /:root:not\(\[data-theme="light"\]\) \{([\s\S]*?)\n {2}\}/;
+
+// I ruoli (--up, --selection…) rimandano a un altro token con var(): si
+// scrivono una volta sola, e prendono il colore del tema in uso.
+const ROLES = [...(tokens.match(LIGHT)?.[1] ?? "").matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)/g)];
+function withRoles(colors: Record<string, string>): Record<string, string> {
+  const all = { ...colors };
+  for (const [, role, target] of ROLES) all[role] = all[target];
+  return all;
+}
+
+const THEMES = { chiaro: withRoles(colorsOf(LIGHT)), scuro: withRoles(colorsOf(DARK)) };
+
+// Tutte le dichiarazioni di un blocco, anche ombre e percentuali.
+function declarationsOf(block: RegExp): Record<string, string> {
+  return Object.fromEntries([...(tokens.match(block)?.[1] ?? "").matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]));
+}
 
 // Luminanza relativa e rapporto di contrasto, come li definisce WCAG.
 function luminance(hex: string): number {
@@ -39,7 +54,12 @@ const PAIRS: [string, string, string, number][] = [
   ["muted", "surface-2", "il testo attenuato negli eventi e nelle interfacce", 4.5],
   ["muted", "canvas", "le scritte attenuate del disegno e i segnaposto dei campi", 4.5],
   ["accent", "surface", "un pulsante acceso", 4.5],
-  ["on-accent", "accent", "il testo dei pulsanti principali", 4.5],
+  ["accent", "canvas", "la porta scelta e i segni sul disegno", 4.5],
+  ["accent", "surface-2", "l'accento sulle superfici secondarie", 4.5],
+  ["on-accent", "accent-fill", "il testo dei pulsanti principali", 4.5],
+  ["accent-fill", "surface", "il fondo di un pulsante acceso o di una casella spuntata", 3],
+  ["selection", "canvas", "il contorno della selezione", 3],
+  ["cable", "canvas", "i cavi", 3],
   ["canvas", "arp", "la sigla ARP", 4.5],
   ["canvas", "icmp", "la sigla ICMP", 4.5],
   ["arp", "canvas", "la scritta ARP sul disegno", 4.5],
@@ -51,6 +71,13 @@ const PAIRS: [string, string, string, number][] = [
   ["field-border", "surface", "il bordo di un campo", 3],
   ["field-border", "canvas", "il bordo di un campo, sul suo fondo", 3],
   ["accent", "surface", "il contorno del fuoco da tastiera", 3],
+  ...(["success", "warning", "error", "info"] as const).flatMap((state) =>
+    ["surface", "surface-2", "canvas"].map((back): [string, string, string, number] => [state, back, `lo stato ${state}`, 4.5]),
+  ),
+  ["disabled", "surface", "il segno di ciò che è disabilitato", 3],
+  ...(["pc", "switch", "router", "server", "tool"] as const).flatMap((category) =>
+    ["surface", "surface-2", "canvas"].map((back): [string, string, string, number] => [`category-${category}`, back, `la categoria ${category}`, 4.5]),
+  ),
   ...(["blue", "green", "yellow", "red", "purple"] as const).map(
     (color): [string, string, string, number] => [`annotation-${color}`, "canvas", `il bordo di un'annotazione ${color}`, 3],
   ),
@@ -68,8 +95,33 @@ describe("i contrasti dei colori", () => {
   }
 
   test("il tema scuro scelto dal sistema e quello scelto con il pulsante hanno gli stessi colori", () => {
-    const fromSystem = colorsOf(/:root:not\(\[data-theme="light"\]\) \{([\s\S]*?)\n {2}\}/);
+    const fromSystem = declarationsOf(DARK_FROM_SYSTEM);
     expect(Object.keys(fromSystem).length).toBeGreaterThan(10);
-    expect(fromSystem).toEqual(THEMES.scuro);
+    expect(fromSystem).toEqual(declarationsOf(DARK));
+  });
+
+  test("ogni colore del tema chiaro ha il suo corrispondente scuro, tranne il marchio", () => {
+    const light = Object.keys(colorsOf(LIGHT)).filter((name) => !name.startsWith("brand-"));
+    expect(Object.keys(colorsOf(DARK)).sort()).toEqual(light.sort());
+  });
+
+  test("i colori dei protocolli sono quelli di sempre, fuori dal marchio", () => {
+    expect([THEMES.chiaro.arp, THEMES.chiaro.icmp, THEMES.scuro.arp, THEMES.scuro.icmp]).toEqual(["#a65f00", "#7a3fd0", "#f0b04a", "#c09bff"]);
+  });
+
+  test("il colore di una categoria non è quello di uno stato", () => {
+    for (const colors of Object.values(THEMES)) {
+      const states = ["success", "warning", "error", "info", "selection", "disabled"].map((name) => colors[name]);
+      for (const category of ["pc", "switch", "router", "server", "tool"]) expect(states).not.toContain(colors[`category-${category}`]);
+    }
+  });
+
+  test("ogni token usato dai componenti è definito", () => {
+    const files = import.meta.glob("../../src/ui/**/*.svelte", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    const sources = Object.values(files);
+    expect(sources.length).toBeGreaterThan(20);
+    const defined = new Set([tokens, ...sources].flatMap((text) => [...text.matchAll(/(--[\w-]+)\s*[:=]/g)].map((m) => m[1])));
+    const used = new Set([tokens, ...sources].flatMap((text) => [...text.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])));
+    expect([...used].filter((name) => !defined.has(name))).toEqual([]);
   });
 });

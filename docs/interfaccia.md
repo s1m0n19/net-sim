@@ -554,42 +554,143 @@ Scorciatoie da tastiera, per condurre la dimostrazione senza cercare i pulsanti 
 
 ## Aspetto
 
-Carattere **sobrio**: superfici neutre, bordi sottili, angoli appena arrotondati, un solo colore d'accento. Testo in IBM Plex Sans; indirizzi, tabelle e terminale in IBM Plex Mono.
+Questa sezione è il riferimento grafico del progetto: ogni intervento su un componente la segue. I valori stanno tutti in `theme/tokens.css`.
 
-### Temi
+### Identità: Tech Friendly (D-179)
 
-Due temi, chiaro e scuro. All'apertura l'app segue l'impostazione del sistema; il pulsante Tema la cambia. Il chiaro è quello pensato per la proiezione.
+Net-Sim è uno strumento tecnico usato da studenti delle superiori: moderno e ordinato, ma vivace e accogliente, non un gestionale. Da qui le regole:
 
-| Ruolo | Chiaro | Scuro |
-| --- | --- | --- |
-| Sfondo dell'app | `#eef0f3` | `#0f1318` |
-| Pannelli | `#ffffff` | `#1a2028` |
-| Sfondo del disegno | `#fbfcfd` | `#151a21` |
-| Testo | `#1b2430` | `#e6eaef` |
-| Testo secondario | `#5b6675` | `#98a3b1` |
-| Bordi e righe di separazione | `#cdd3db` | `#36414e` |
-| Bordo dei campi in cui si scrive | `#8e9398` | `#626b75` |
-| Accento | `#0b6e8a` | `#5cc4e0` |
-| ARP | `#a65f00` | `#f0b04a` |
-| ICMP | `#7a3fd0` | `#c09bff` |
-| Segnale presente, acceso | `#188044` | `#4dc57f` |
-| Guasto | `#cf3a3a` | `#f0716c` |
+- **Il blu domina.** È il colore delle azioni principali, della selezione e del fuoco. Gli altri colori compaiono poco, e solo quando dicono qualcosa: una categoria, uno stato, un protocollo.
+- **Mai tutti i colori insieme** nello stesso componente.
+- **Superfici chiare o blu-grigie**, mai il nero assoluto, con bordi sottili e discreti.
+- **Niente gradienti vistosi, neon o ombre pesanti.** L'aspetto al neon è solo delle demo per l'open day (D-175).
+- **Due temi, una sola identità**: stesse tinte, stesse forme, lo stesso blu nei pulsanti pieni.
+- **Compatta ma leggibile** (D-178): nessun testo sotto i 12 px, e ogni coppia di colori usata supera il contrasto richiesto.
 
-Sono i valori del bozzetto, ritoccati il 7 novembre 2026 per il contrasto (D-115): nel tema chiaro l'ambra di ARP (da `#b86a00`, 4,0:1) e il verde (da `#1c9650`, 3,5:1 sul fondo delle interfacce) sono scuriti quanto basta per arrivare a 4,5:1, nella stessa tinta; il bordo dei campi ha un colore suo, che arriva a 3:1, perché è il solo segno che lì si può scrivere. Le righe di separazione restano leggere. Tutte le coppie usate davvero sono controllate da `tests/ui/contrast.test.ts`, nei due temi. Da ritoccare ancora, se serve, quando l'interfaccia si vedrà su una LIM.
+### Palette del marchio
 
-### Caratteri e misure
+| Nome | Token | Valore | Ruolo |
+| --- | --- | --- | --- |
+| Electric Blue | `--brand-blue` | `#536dfe` | primario |
+| Fresh Teal | `--brand-teal` | `#19b8a6` | secondario |
+| Soft Violet | `--brand-violet` | `#9270e8` | categorie e strumenti |
+| Warm Amber | `--brand-amber` | `#e9a83b` | attenzione e avvisi |
 
-Tre token per i caratteri, in `theme/tokens.css` (D-115), e nessun testo dell'interfaccia sotto i 12 px. L'editor è compatto, per lasciare spazio alla rete; la presentazione tiene le misure più grandi provate in aula, che `App.svelte` rimette sotto `.presenting` e che il fattore di ingrandimento moltiplica (D-178):
+Sono le tinte di riferimento, uguali nei due temi. **I componenti non le usano direttamente**, perché così come sono non bastano per una scritta: sul bianco il blu arriva a 4,2:1, il viola a 3,7, il teal a 2,5 e l'ambra a 2,1, contro i 4,5 richiesti. Usano i token del tema, che ne sono varianti più scure nel chiaro e più chiare nello scuro.
+
+### Come sono organizzati i token
+
+1. **Marchio** (`--brand-*`): non cambia con il tema.
+2. **Token del tema**: hanno un valore nel chiaro e uno nello scuro. Il tema scuro è scritto due volte, per chi lo ha dal sistema e per chi lo sceglie dal menu; un test controlla che i due blocchi siano uguali.
+3. **Ruoli**: rimandano a un token del tema con `var()`, e si scrivono una volta sola.
+
+Un colore nuovo non si scrive mai in un componente: si usa un token che c'è, o se ne aggiunge uno qui, con la sua coppia in `tests/ui/contrast.test.ts`.
+
+### Temi e superfici
+
+All'apertura l'app segue l'impostazione del sistema; la voce Tema scuro del menu Visualizza la cambia. Il chiaro è quello pensato per la proiezione.
+
+| Token | Chiaro | Scuro | Per che cosa |
+| --- | --- | --- | --- |
+| `--bg` | `#f5f7fb` | `#111827` | lo sfondo della pagina |
+| `--canvas` | `#f5f7fb` | `#111827` | lo sfondo del disegno e dei campi |
+| `--surface` | `#ffffff` | `#1b2638` | pannelli, barre, menu |
+| `--surface-2` | `#eef2f8` | `#243247` | superfici secondarie: riquadri nei pannelli, terminale, voci della colonna |
+| `--ink` | `#202b3c` | `#edf2fa` | il testo principale |
+| `--muted` | `#596880` | `#a3b1c6` | il testo secondario |
+| `--line` | `#e1e7f0` | `#334155` | bordi e righe di separazione |
+| `--field-border` | `#7c8aa0` | `#6b7f99` | il bordo dei campi in cui si scrive: il solo segno che lì si può scrivere, quindi almeno 3:1 |
+
+Nel chiaro il testo secondario parte da `#64748b`, scurito quanto basta per arrivare a 4,5:1 anche sulle superfici secondarie.
+
+### Interazione
+
+| Token | Chiaro | Scuro | Per che cosa |
+| --- | --- | --- | --- |
+| `--accent` | `#445ce6` | `#8c9eff` | scritte, contorni e segni nel blu |
+| `--accent-fill` | `#4a62ee` | `#4a62ee` | il fondo di ciò che è pieno: pulsante principale, azione premuta, casella spuntata |
+| `--on-accent` | `#ffffff` | `#ffffff` | la scritta su `--accent-fill` |
+
+I ruoli: `--hover` e `--pressed` (il fondo di un controllo al passaggio e premuto), `--accent-soft` e `--accent-soft-hover` (il fondo tinto di ciò che resta acceso), `--focus` (il contorno del fuoco da tastiera), `--selection` (il contorno di ciò che è selezionato sul disegno), `--cable` (i cavi).
+
+### Stati
+
+Dicono **come va** qualcosa.
+
+| Token | Chiaro | Scuro | Per che cosa |
+| --- | --- | --- | --- |
+| `--success` | `#177a41` | `#4dc57f` | successo, operativo, acceso |
+| `--warning` | `#946000` | `#e9a83b` | attenzione |
+| `--error` | `#c43333` | `#f5837e` | errore, guasto, azione che elimina |
+| `--info` | `#0e7490` | `#4cc3db` | informazione |
+| `--disabled` | `#7c8aa0` | `#6b7f99` | il segno di ciò che è disabilitato |
+
+La selezione è uno stato anche lei, ed è il blu (`--selection`). Sul disegno e nei pannelli `--up` e `--down` sono successo ed errore con il loro nome di rete: segnale presente o acceso, guasto o spento. Un controllo spento, oltre al grigio, è attenuato con `--disabled-opacity`.
+
+### Categorie dei dispositivi
+
+Dicono **che cos'è** un dispositivo.
+
+| Token | Chiaro | Scuro | Per che cosa |
+| --- | --- | --- | --- |
+| `--category-pc` | `#1f72ae` | `#5fb0e8` | PC |
+| `--category-switch` | `#0a776d` | `#2cc9b7` | switch |
+| `--category-router` | `#7a55d6` | `#a98bf0` | router |
+| `--category-server` | `#ab3f82` | `#e582bc` | server |
+| `--category-tool` | `#7a55d6` | `#a98bf0` | gli strumenti: cavo, riquadro, nota |
+
+- **Una categoria non cambia con lo stato**: un router spento resta del colore dei router, e che è spento lo dicono il grigio, la scritta o il segno sul cavo.
+- **Nessuna categoria usa verde, ambra o rosso**, che sono stati, né il blu pieno, che è la selezione.
+- Il viola di router e strumenti somiglia a quello di ICMP, e il teal degli switch all'informazione: quando si incontrano li distinguono la forma e la sigla, mai il solo colore.
+- I token sono definiti, ma **nessun componente li usa ancora**: li applicheranno gli interventi sulla colonna e sul disegno.
+
+### Protocolli e annotazioni
+
+| Token | Chiaro | Scuro | Per che cosa |
+| --- | --- | --- | --- |
+| `--arp` | `#a65f00` | `#f0b04a` | ARP |
+| `--icmp` | `#7a3fd0` | `#c09bff` | ICMP |
+
+Non fanno parte del marchio e non si toccano: chi ha già usato l'app li riconosce. I cinque colori delle annotazioni (`--annotation-*`) li sceglie chi disegna e non hanno un significato.
+
+Tutte le coppie usate davvero sono controllate da `tests/ui/contrast.test.ts`, nei due temi: 4,5:1 per il testo, 3:1 per i segni (D-115). Restano da vedere su una LIM, dove soprattutto i bordi chiari potrebbero sparire.
+
+### Caratteri
+
+IBM Plex Sans per l'interfaccia (`--font-ui`); IBM Plex Mono (`--font-mono`) per indirizzi, tabelle, terminale e codice. Nessun altro carattere. L'editor è compatto; la presentazione tiene le misure più grandi provate in aula, che `App.svelte` rimette sotto `.presenting` e che il fattore di ingrandimento moltiplica (D-178):
 
 | Token | Editor | Presentazione | Per che cosa |
 | --- | --- | --- | --- |
-| `--text-base` | 12 px | 13 px | il testo, i campi, i dati tecnici (indirizzi, tabelle, terminale) |
-| `--text-small` | 12 px | 12 px | etichette e metadati: titoli delle sezioni in maiuscoletto, intestazioni delle tabelle, sigle dei protocolli, pastiglie, scritte della colonna e della barretta, stato della simulazione |
-| `--text-title` | 14 px | 16 px | il titolo del pannello laterale |
+| `--text-title` | 14 px | 16 px | il titolo di un pannello, con `--weight-strong` |
+| `--text-section` | 12 px | 12 px | i titoli delle sezioni, in maiuscolo, con `--weight-strong` e il testo secondario |
+| `--text-base` | 12 px | 13 px | il testo normale, i campi |
+| `--text-label` | 12 px | 12 px | le etichette dei campi e dei pulsanti |
+| `--text-small` | 12 px | 12 px | il testo secondario: metadati, pastiglie, intestazioni delle tabelle, sigle |
+| `--text-tech` | 12 px | 13 px | indirizzi, tabelle e terminale, con `--font-mono` |
+
+I pesi: `--weight-normal` (400), `--weight-medium` (500), `--weight-strong` (600). I componenti passano a `--text-label`, `--text-tech` e ai pesi quando vengono rivisti; oggi usano ancora `--text-small`, `--text-base` e i numeri, che danno lo stesso risultato.
 
 Nell'editor la base e le etichette hanno la stessa misura: la gerarchia la fanno il peso, il colore e le maiuscole dei titoli delle sezioni. In presentazione la base non sale oltre i 13 px: a 14 lo spazio per `255.255.255.252` nel campo di un'interfaccia, al 200% su una finestra di 900×700, scendeva a 4 px, e su Linux un pixel di differenza ha già tagliato quell'indirizzo. I testi del disegno (nomi, indirizzi, tabelle appuntate) crescono con lo zoom e restano a parte, come il marchio. La presentazione ingrandisce tutto con il suo fattore.
 
-Le altre misure condivise: le spaziature `--space-1` (4 px), `--space-2` (6 px, 8 in presentazione) e `--space-3` (8 px, 12 in presentazione), da cui dipendono anche i margini intermedi dei pannelli, con `calc`; l'altezza della barra in alto `--bar-height` (44 px, 52) e dei suoi pulsanti `--bar-control` (30 px, 34). Chi legge una di queste misure da TypeScript la legge da un elemento dentro `.shell`, non dalla radice, altrimenti in presentazione trova quella dell'editor. Poi l'arrotondamento `--radius` (4 px) dei controlli, `--radius-control` (6 px) della barra in alto, `--radius-float` (8 px) di tutto ciò che galleggia (menu, barretta, barra della simulazione, righe dei messaggi, varianti della colonna); due ombre, `--shadow-menu` per i menu, che si aprono per un momento sopra tutto, e `--shadow-float`, più leggera, per i comandi che restano (barra della simulazione, zoom, messaggi, il pulsante Ultimi eventi); `--disabled-opacity` (0,45) per ogni controllo spento.
+### Spaziature, forme e ombre
+
+| Token | Valore | Per che cosa |
+| --- | --- | --- |
+| `--space-1` | 4 px | dentro un controllo |
+| `--space-2` | 6 px (8 in presentazione) | tra elementi vicini |
+| `--space-3` | 8 px (12 in presentazione) | tra sezioni e ai margini |
+| `--bar-height` | 44 px (52 in presentazione) | la barra in alto |
+| `--bar-control` | 30 px (34 in presentazione) | i suoi pulsanti |
+| `--border-width` | 1 px | ogni bordo, tranne i segni che devono spiccare |
+| `--radius` | 6 px | controlli e riquadri dei pannelli |
+| `--radius-control` | 8 px | i pulsanti della barra in alto |
+| `--radius-float` | 10 px | ciò che galleggia: menu, barretta, barra della simulazione, messaggi, dialoghi |
+| `--radius-pill` | 999 px | le pastiglie |
+| `--shadow-float` | leggera | i comandi che restano sul disegno |
+| `--shadow-menu` | più marcata | i menu e i dialoghi, aperti per un momento sopra tutto |
+| `--backdrop` | velo | la pagina dietro un dialogo |
+
+Le spaziature intermedie dei pannelli si ricavano dai token con `calc`. Due avvertenze sulla presentazione: un token che lì cambia va ripetuto sotto `.presenting` in `App.svelte`, e un ruolo che rimandasse a lui con `var()` dalla radice non lo seguirebbe; e chi legge una misura da TypeScript la legge da un elemento dentro `.shell`, non dalla radice. Ciò che sta fermo non ha ombra: la profondità la danno le superfici.
 
 ### Pulsanti
 
@@ -600,10 +701,10 @@ Ogni famiglia ha le sue misure: i pulsanti della barra in alto (`.tb`, 30 px; 34
 | Normale | bordo sottile, fondo della superficie |
 | Al passaggio | il fondo si scurisce appena, il bordo si fa più netto |
 | Premuto per un momento | il fondo si scurisce ancora |
-| Fuoco da tastiera | contorno di 2 px nel colore d'accento |
+| Fuoco da tastiera | contorno di 2 px, `--focus` |
 | Spento | attenuato allo stesso modo ovunque, e non reagisce |
 | Acceso e che resta acceso (`aria-pressed`) | bordo e testo nel colore d'accento su un fondo appena tinto, e un segno che non è il colore: la spunta dei filtri ARP e ICMP e di «appuntata»; i pulsanti della barretta si riempiono del colore d'accento |
-| Principale | pieno nel colore d'accento: uno solo per gruppo, Salva in alto, Avvia o Pausa nella simulazione |
+| Principale | pieno, `--accent-fill`, uguale nei due temi: uno solo per gruppo, Salva in alto, Avvia o Pausa nella simulazione |
 | Distruttivo | testo rosso: Elimina nella barretta e nel menu Altro; la crocetta di una rotta diventa rossa solo al passaggio e con il fuoco, perché una colonna di crocette rosse sarebbe troppo vistosa |
 
 L'interruttore di un'interfaccia del router non è un «acceso» nel colore d'accento: ha il verde e il rosso del quadratino sul cavo.

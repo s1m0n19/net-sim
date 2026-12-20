@@ -78,7 +78,7 @@
   .panel {
     fill: var(--surface);
     stroke: var(--line);
-    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.18));
+    filter: drop-shadow(var(--shadow-float));
   }
   .choice {
     cursor: pointer;

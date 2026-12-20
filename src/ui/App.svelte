@@ -121,6 +121,7 @@
     /* Le misure provate in aula, più grandi di quelle dell'editor (D-178),
        che il fattore di ingrandimento moltiplica. */
     --text-base: 13px;
+    --text-tech: 13px;
     --text-title: 16px;
     --space-2: 8px;
     --space-3: 12px;

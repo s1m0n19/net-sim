@@ -237,8 +237,8 @@
   }
   /* Premuto: l'app aspetta il secondo clic, o la tabella è appuntata. */
   .action.active {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
     color: var(--on-accent);
   }
   .action.danger {

@@ -1,26 +1,63 @@
-/* Colori, caratteri e misure dell'interfaccia: tutto in questo file.
-   I valori sono quelli di docs/interfaccia.md. Cambiare l'aspetto dell'app
-   significa cambiare questi, non i componenti. */
+/* Il design system «Tech Friendly» (D-179): colori, caratteri, misure,
+   bordi e ombre dell'interfaccia, tutti in questo file. Come si usano è
+   scritto in docs/interfaccia.md, sezione Aspetto. Cambiare l'aspetto
+   dell'app significa cambiare questi token, non i componenti.
+
+   I colori sono su tre livelli: il marchio (--brand-*), che non cambia con
+   il tema; i token del tema, con le varianti leggibili nel chiaro e nello
+   scuro; i ruoli, che rimandano ai secondi con var() e si scrivono una
+   volta sola. I componenti usano ruoli e token del tema, mai il marchio. */
 
 :root {
-  /* tema chiaro */
-  --bg: #eef0f3;
+  /* --- Marchio: i quattro colori dell'identità, uguali nei due temi --- */
+  --brand-blue: #536dfe;
+  --brand-teal: #19b8a6;
+  --brand-violet: #9270e8;
+  --brand-amber: #e9a83b;
+
+  /* --- Tema chiaro --- */
+  /* Superfici: la pagina, i pannelli, le zone secondarie, il disegno. */
+  --bg: #f5f7fb;
   --surface: #ffffff;
-  --surface-2: #f6f7f9;
-  --canvas: #fbfcfd;
-  --ink: #1b2430;
-  --muted: #5b6675;
-  --line: #cdd3db;
-  --accent: #0b6e8a;
+  --surface-2: #eef2f8;
+  --canvas: #f5f7fb;
+
+  /* Testo. Il secondario è #64748b scurito quanto basta per leggersi anche
+     sulle superfici secondarie (4,5:1). */
+  --ink: #202b3c;
+  --muted: #596880;
+
+  /* Bordi e separatori. Il bordo dei campi in cui si scrive è il solo
+     segno che lì c'è un campo, quindi arriva a 3:1 sullo sfondo (WCAG
+     1.4.11); le righe di separazione restano più leggere. */
+  --line: #e1e7f0;
+  --field-border: #7c8aa0;
+
+  /* Interazione. --accent è il blu del marchio per scritte, contorni e
+     segni; --accent-fill è il fondo dei pulsanti pieni, uguale nei due
+     temi, su cui si scrive con --on-accent. */
+  --accent: #445ce6;
+  --accent-fill: #4a62ee;
   --on-accent: #ffffff;
+
+  /* Stati: dicono come va qualcosa, mai che cos'è. */
+  --success: #177a41;
+  --warning: #946000;
+  --error: #c43333;
+  --info: #0e7490;
+  --disabled: #7c8aa0;
+
+  /* Categorie: dicono che cos'è un dispositivo, e non cambiano con il suo
+     stato. Non usano verde, ambra né rosso, che sono stati. */
+  --category-pc: #1f72ae;
+  --category-switch: #0a776d;
+  --category-router: #7a55d6;
+  --category-server: #ab3f82;
+  --category-tool: #7a55d6;
+
+  /* Protocolli: il colore delle buste. Non fanno parte del marchio. */
   --arp: #a65f00;
   --icmp: #7a3fd0;
-  --up: #188044;
-  --down: #cf3a3a;
-  /* Il bordo dei campi in cui si scrive: è il solo segno che lì c'è un
-     campo, quindi arriva a 3:1 sullo sfondo (WCAG 1.4.11). Le righe di
-     separazione restano più leggere, con --line. */
-  --field-border: #8e9398;
 
   /* I cinque colori delle annotazioni (D-103, D-117): il bordo del riquadro
      e il segno della nota, che sul disegno arrivano ad almeno 3:1. Il fondo
@@ -34,97 +71,148 @@
   --annotation-purple: #7b4cc4;
   --annotation-fill: 9%;
 
+  /* Ombre, leggere. I menu, che si aprono per un momento sopra tutto, hanno
+     la più marcata; i comandi che restano (barra della simulazione, zoom,
+     messaggi) quella leggera. --backdrop vela la pagina dietro un dialogo. */
+  --shadow-menu: 0 8px 24px rgba(32, 43, 60, 0.14), 0 1px 3px rgba(32, 43, 60, 0.08);
+  --shadow-float: 0 2px 10px rgba(32, 43, 60, 0.1);
+  --backdrop: rgba(17, 24, 39, 0.4);
+
+  /* --- Ruoli: rimandano ai token del tema, e valgono per tutti e due --- */
+  /* Il segnale su una porta e il guasto: gli stati, con il loro nome di rete. */
+  --up: var(--success);
+  --down: var(--error);
+  /* Ciò che è selezionato, e i cavi del disegno. */
+  --selection: var(--accent);
+  --cable: var(--muted);
+  /* Le reazioni di un controllo: al passaggio, premuto, acceso e che resta
+     acceso (fondo tinto), con il fuoco da tastiera. */
+  --hover: var(--surface-2);
+  --pressed: var(--line);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --accent-soft-hover: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  --focus: var(--accent);
+
+  /* --- Caratteri --- */
   --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --radius: 4px;
 
-  /* La scala dei caratteri (D-115, compattata con D-178): nessun testo
-     sotto i 12 px. Nell'editor testo, dati tecnici, etichette e metadati
-     sono tutti a 12 px, e la gerarchia la fanno peso, colore e maiuscole;
-     il titolo del pannello è a 14. La presentazione ha le sue misure, per
-     la lettura da lontano: le rimette App.svelte. I testi del disegno
-     crescono con lo zoom e restano a parte. */
-  --text-small: 12px;
-  --text-base: 12px;
-  --text-title: 14px;
+  /* La scala dei caratteri (D-115, D-178, D-179): nessun testo sotto i
+     12 px. Nell'editor quasi tutto è a 12, e la gerarchia la fanno peso,
+     colore e maiuscole. La presentazione ha le sue misure, per la lettura
+     da lontano: le rimette App.svelte, dove va ripetuto ogni token che in
+     presentazione cambia. I testi del disegno crescono con lo zoom e
+     restano a parte. */
+  --text-title: 14px; /* il titolo di un pannello */
+  --text-section: 12px; /* i titoli delle sezioni, in maiuscolo */
+  --text-base: 12px; /* il testo normale, i campi */
+  --text-label: 12px; /* le etichette dei campi e dei pulsanti */
+  --text-small: 12px; /* il testo secondario: metadati, pastiglie */
+  --text-tech: 12px; /* indirizzi, tabelle, terminale: con --font-mono */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
 
-  /* Le spaziature che si ripetono: stretta, normale, tra sezioni. */
+  /* --- Misure --- */
+  /* Le spaziature che si ripetono: stretta, normale, tra sezioni
+     (6 e 8 nell'editor, 8 e 12 in presentazione, D-178). */
   --space-1: 4px;
   --space-2: 6px;
   --space-3: 8px;
 
-  /* Un controllo spento: attenuato allo stesso modo ovunque. */
-  --disabled-opacity: 0.45;
-
-  /* La barra in alto: la sua altezza, quella dei suoi controlli, il loro
-     arrotondamento, e l'ombra dei menu che vi si aprono. */
+  /* La barra in alto e i suoi controlli (52 e 34 in presentazione). */
   --bar-height: 44px;
   --bar-control: 30px;
-  --radius-control: 6px;
-  --shadow-menu: 0 8px 24px rgba(20, 30, 45, 0.14), 0 1px 3px rgba(20, 30, 45, 0.08);
-  /* Ciò che galleggia sul disegno o sopra un pannello. I menu, che si
-     aprono per un momento sopra tutto, hanno l'ombra più marcata; i
-     comandi che restano (barra della simulazione, zoom, messaggi) quella
-     leggera. Tutti hanno lo stesso arrotondamento. */
-  --shadow-float: 0 2px 10px rgba(20, 30, 45, 0.12);
-  --radius-float: 8px;
+
+  /* Forme: i controlli dei pannelli, quelli della barra in alto, ciò che
+     galleggia sul disegno o sopra un pannello, le pastiglie. */
+  --radius: 6px;
+  --radius-control: 8px;
+  --radius-float: 10px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* Un controllo spento: attenuato allo stesso modo ovunque. */
+  --disabled-opacity: 0.45;
 
   color-scheme: light;
 }
 
-/* tema scuro, quando il sistema lo chiede e l'utente non ha scelto il chiaro */
+/* Tema scuro, quando il sistema lo chiede e l'utente non ha scelto il
+   chiaro. Solo i token del tema: i ruoli li seguono da soli. I due blocchi
+   scuri devono restare uguali: lo controlla tests/ui/contrast.test.ts. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1318;
-    --surface: #1a2028;
-    --surface-2: #222a34;
-    --canvas: #151a21;
-    --ink: #e6eaef;
-    --muted: #98a3b1;
-    --line: #36414e;
-    --accent: #5cc4e0;
-    --on-accent: #0f1318;
+    --bg: #111827;
+    --surface: #1b2638;
+    --surface-2: #243247;
+    --canvas: #111827;
+    --ink: #edf2fa;
+    --muted: #a3b1c6;
+    --line: #334155;
+    --field-border: #6b7f99;
+    --accent: #8c9eff;
+    --accent-fill: #4a62ee;
+    --on-accent: #ffffff;
+    --success: #4dc57f;
+    --warning: #e9a83b;
+    --error: #f5837e;
+    --info: #4cc3db;
+    --disabled: #6b7f99;
+    --category-pc: #5fb0e8;
+    --category-switch: #2cc9b7;
+    --category-router: #a98bf0;
+    --category-server: #e582bc;
+    --category-tool: #a98bf0;
     --arp: #f0b04a;
     --icmp: #c09bff;
-    --up: #4dc57f;
-    --down: #f0716c;
-    --field-border: #626b75;
     --annotation-blue: #79a6f2;
     --annotation-green: #5fbf8a;
     --annotation-yellow: #d9b13d;
     --annotation-red: #ef7d78;
     --annotation-purple: #b08cf5;
     --annotation-fill: 14%;
-    --shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
-    --shadow-float: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --shadow-menu: 0 8px 24px rgba(4, 9, 20, 0.45), 0 1px 3px rgba(4, 9, 20, 0.3);
+    --shadow-float: 0 2px 10px rgba(4, 9, 20, 0.35);
+    --backdrop: rgba(4, 9, 20, 0.55);
     color-scheme: dark;
   }
 }
 
 /* tema scuro, quando l'utente lo ha scelto con il pulsante */
 :root[data-theme="dark"] {
-  --bg: #0f1318;
-  --surface: #1a2028;
-  --surface-2: #222a34;
-  --canvas: #151a21;
-  --ink: #e6eaef;
-  --muted: #98a3b1;
-  --line: #36414e;
-  --accent: #5cc4e0;
-  --on-accent: #0f1318;
+  --bg: #111827;
+  --surface: #1b2638;
+  --surface-2: #243247;
+  --canvas: #111827;
+  --ink: #edf2fa;
+  --muted: #a3b1c6;
+  --line: #334155;
+  --field-border: #6b7f99;
+  --accent: #8c9eff;
+  --accent-fill: #4a62ee;
+  --on-accent: #ffffff;
+  --success: #4dc57f;
+  --warning: #e9a83b;
+  --error: #f5837e;
+  --info: #4cc3db;
+  --disabled: #6b7f99;
+  --category-pc: #5fb0e8;
+  --category-switch: #2cc9b7;
+  --category-router: #a98bf0;
+  --category-server: #e582bc;
+  --category-tool: #a98bf0;
   --arp: #f0b04a;
   --icmp: #c09bff;
-  --up: #4dc57f;
-  --down: #f0716c;
-  --field-border: #626b75;
   --annotation-blue: #79a6f2;
   --annotation-green: #5fbf8a;
   --annotation-yellow: #d9b13d;
   --annotation-red: #ef7d78;
   --annotation-purple: #b08cf5;
   --annotation-fill: 14%;
-  --shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-float: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-menu: 0 8px 24px rgba(4, 9, 20, 0.45), 0 1px 3px rgba(4, 9, 20, 0.3);
+  --shadow-float: 0 2px 10px rgba(4, 9, 20, 0.35);
+  --backdrop: rgba(4, 9, 20, 0.55);
   color-scheme: dark;
 }
 
@@ -151,7 +239,7 @@ button {
 /* Il pulsante di base dell'interfaccia. */
 .btn {
   padding: 4px 9px;
-  border: 1px solid var(--line);
+  border: var(--border-width) solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   white-space: nowrap;
@@ -162,14 +250,14 @@ button {
    per un momento si scurisce ancora; il fuoco da tastiera è un contorno
    nel colore d'accento; spento è attenuato e non reagisce. */
 .btn:hover:not(:disabled) {
-  background: var(--surface-2);
+  background: var(--hover);
   border-color: var(--muted);
 }
 .btn:active:not(:disabled) {
-  background: var(--line);
+  background: var(--pressed);
 }
 .btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .btn:disabled {
@@ -183,10 +271,10 @@ button {
 .btn.on {
   border-color: var(--accent);
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  background: var(--accent-soft);
 }
 .btn.on:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  background: var(--accent-soft-hover);
   border-color: var(--accent);
 }
 /* Un'azione che toglie qualcosa: il testo rosso, e al passaggio anche il
@@ -199,14 +287,14 @@ button {
 }
 /* L'azione principale del contesto: una sola per gruppo. */
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: var(--on-accent);
   font-weight: 600;
 }
 .btn.primary:hover:not(:disabled) {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   filter: brightness(1.08);
 }
 .btn.primary:active:not(:disabled) {
@@ -254,9 +342,9 @@ button {
 }
 .fold:hover {
   color: var(--ink);
-  background: var(--surface-2);
+  background: var(--hover);
 }
 .fold:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }

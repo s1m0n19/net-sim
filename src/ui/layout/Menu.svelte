@@ -377,8 +377,8 @@
     color: var(--on-accent);
   }
   .box.checked {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
   }
   .heading {
     display: flex;

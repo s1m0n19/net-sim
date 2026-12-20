@@ -196,7 +196,7 @@
   /* Selezionato: un contorno nel colore d'accento, più spesso del bordo. */
   .selection {
     fill: none;
-    stroke: var(--accent);
+    stroke: var(--selection);
     stroke-width: 2.5;
   }
   /* Evidenziato dall'elenco degli eventi: stesso contorno, ma tratteggiato. */

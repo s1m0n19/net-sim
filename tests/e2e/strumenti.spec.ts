@@ -177,7 +177,7 @@ test("la preparazione di una lezione con gli strumenti dell'editor, dall'inizio 
     note: [0x3a, 0x6f, 0xc4], // il segno della nota blu
     arp: [0xa6, 0x5f, 0x00], // le buste ARP, che non devono esserci
   });
-  expect(look.corner).toEqual([251, 252, 253]); // lo sfondo del disegno del tema chiaro
+  expect(look.corner).toEqual([245, 247, 251]); // lo sfondo del disegno del tema chiaro
   expect(look.counts.green).toBeGreaterThan(100);
   expect(look.counts.note).toBeGreaterThan(20);
   expect(look.counts.arp).toBe(0);

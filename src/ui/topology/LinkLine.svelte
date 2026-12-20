@@ -150,7 +150,7 @@
 
 <style>
   .wire {
-    stroke: var(--muted);
+    stroke: var(--cable);
     stroke-width: calc(2.5px * var(--k, 1));
   }
   .wire.down {
@@ -158,7 +158,7 @@
     stroke-dasharray: 7 7;
   }
   .selection {
-    stroke: var(--accent);
+    stroke: var(--selection);
     stroke-width: calc(9px * var(--k, 1));
     stroke-linecap: round;
     opacity: 0.45;

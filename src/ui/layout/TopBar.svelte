@@ -448,14 +448,14 @@
     border-color: var(--line);
   }
   .tb.primary {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
     color: var(--on-accent);
     font-weight: 600;
   }
   .tb.primary:hover:not(:disabled) {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
     filter: brightness(1.08);
   }
   /* Presenta: contorno e testo nel colore d'accento, fondo neutro. */

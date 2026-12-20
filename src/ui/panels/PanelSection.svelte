@@ -51,8 +51,8 @@
   }
   h3 {
     margin: 0;
-    font-size: var(--text-small);
-    font-weight: 600;
+    font-size: var(--text-section);
+    font-weight: var(--weight-strong);
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.06em;

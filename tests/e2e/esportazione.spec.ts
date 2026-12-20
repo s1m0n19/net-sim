@@ -247,7 +247,7 @@ test("il collaudo: router, riquadro, nota, tabella appuntata, ping, selezione, e
     canvas.getContext("2d")!.drawImage(image, 0, 0);
     return Array.from(canvas.getContext("2d")!.getImageData(0, 0, 1, 1).data.slice(0, 3));
   }, log.written!);
-  expect(pixels).toEqual([251, 252, 253]); // lo sfondo chiaro, anche con il tema scuro acceso
+  expect(pixels).toEqual([245, 247, 251]); // lo sfondo chiaro, anche con il tema scuro acceso
 
   // Sullo schermo tutto com'era.
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");

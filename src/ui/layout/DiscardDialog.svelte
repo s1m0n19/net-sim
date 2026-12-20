@@ -90,7 +90,7 @@
     box-shadow: var(--shadow-menu);
   }
   dialog::backdrop {
-    background: rgba(15, 23, 35, 0.35);
+    background: var(--backdrop);
   }
   h2 {
     margin: 0 0 8px;
