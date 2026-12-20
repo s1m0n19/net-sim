@@ -33,5 +33,8 @@ Thumbs.db
 .idea/
 *.swp
 
+# Materiale riservato al docente: le soluzioni delle esercitazioni (D-177)
+riservato/
+
 # Impostazioni locali di Claude Code
 .claude/settings.local.json
