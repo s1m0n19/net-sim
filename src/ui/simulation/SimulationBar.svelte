@@ -63,7 +63,7 @@
     justify-content: center;
     align-items: center;
     gap: 6px;
-    padding: 6px 10px;
+    padding: calc(var(--space-2) - 2px) calc(var(--space-2) + 2px);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-float);

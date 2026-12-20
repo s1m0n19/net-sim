@@ -117,16 +117,16 @@
     width: min(560px, calc(100% - 28px));
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
     pointer-events: none;
   }
   .instructions {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
   }
   .message {
-    padding: 8px 14px;
+    padding: var(--space-2) 14px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-float);
@@ -150,7 +150,7 @@
   .refused {
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: var(--space-2);
     border-left: 4px solid var(--down);
   }
   .sign {

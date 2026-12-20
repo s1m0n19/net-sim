@@ -238,7 +238,7 @@
     align-items: center;
     gap: 6px;
     height: var(--bar-control);
-    padding: 0 8px 0 10px;
+    padding: 0 var(--space-2) 0 calc(var(--space-2) + 2px);
     border: 1px solid transparent;
     border-radius: var(--radius-control);
     background: none;
@@ -321,9 +321,9 @@
   .item {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: calc(var(--space-2) + 2px);
     width: 100%;
-    padding: 7px 10px;
+    padding: calc(var(--space-2) - 1px) calc(var(--space-2) + 2px);
     border: none;
     border-radius: 5px;
     background: none;
@@ -384,7 +384,7 @@
     display: flex;
     flex-direction: column;
     gap: 1px;
-    padding: 6px 10px 8px;
+    padding: 6px calc(var(--space-2) + 2px) var(--space-2);
     max-width: 320px;
   }
   .heading-label {

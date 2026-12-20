@@ -97,7 +97,7 @@
     list-style: none;
     display: grid;
     grid-template-columns: 3.2em minmax(0, 1fr) 22px;
-    column-gap: 8px;
+    column-gap: var(--space-2);
   }
   .vlans li {
     grid-column: 1 / -1;
@@ -117,7 +117,7 @@
   /* Il nome che non si cambia, allineato al testo dei campi. */
   .fixed {
     grid-column: 2 / -1;
-    padding: 5px 0 0 8px;
+    padding: 5px 0 0 var(--space-2);
   }
   .tag {
     margin-left: 4px;
@@ -127,7 +127,7 @@
   }
   .ports {
     grid-column: 2 / -1;
-    padding-left: 8px;
+    padding-left: var(--space-2);
     color: var(--muted);
     font-family: var(--font-mono);
     font-size: var(--text-small);
@@ -162,7 +162,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin-top: 8px;
+    margin-top: var(--space-2);
     padding-left: 5px;
     justify-self: start;
   }
@@ -172,10 +172,10 @@
   form {
     display: grid;
     grid-template-columns: var(--label-width, 7em) minmax(0, 1fr);
-    gap: 6px 10px;
+    gap: 6px calc(var(--space-2) + 2px);
     align-items: center;
     margin-top: 4px;
-    padding: 8px 8px 10px;
+    padding: var(--space-2) var(--space-2) calc(var(--space-2) + 2px);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface-2);

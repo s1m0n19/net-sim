@@ -168,16 +168,16 @@
   .filter {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
+    gap: var(--space-2);
+    padding: 6px var(--space-3);
     border-bottom: 1px solid var(--line);
     background: var(--surface);
   }
   label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-right: 10px;
+    gap: var(--space-2);
+    margin-right: calc(var(--space-2) + 2px);
   }
   label span,
   .label,
@@ -210,7 +210,7 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    padding: 3px 8px;
+    padding: 3px var(--space-2);
     background: var(--surface);
     border-bottom: 1px solid var(--line);
     color: var(--muted);
@@ -221,7 +221,7 @@
   }
   thead th.time {
     text-align: right;
-    padding-left: 12px;
+    padding-left: var(--space-3);
   }
   /* Mentre si legge più in alto, sotto l'ultima riga resta lo spazio del
      pulsante: arrivati in fondo, non copre nessun evento (D-132). */
@@ -233,12 +233,13 @@
     position: sticky;
     bottom: 8px;
     float: right;
-    margin: 0 12px 8px 0;
+    /* Sotto, 8 px fissi: entrano nello spazio che lascia scoperta l'ultima riga. */
+    margin: 0 var(--space-3) 8px 0;
     box-shadow: var(--shadow-float);
   }
   p {
     margin: 0;
-    padding: 10px 12px;
+    padding: calc(var(--space-2) + 2px) var(--space-3);
     color: var(--muted);
   }
   table {
@@ -269,7 +270,7 @@
     box-shadow: inset 4px 0 0 var(--accent);
   }
   td {
-    padding: 3px 8px;
+    padding: 3px var(--space-2);
     border-bottom: 1px solid var(--line);
     white-space: nowrap;
   }
@@ -281,7 +282,7 @@
     text-align: right;
     font-family: var(--font-mono);
     color: var(--muted);
-    padding-left: 12px;
+    padding-left: var(--space-3);
   }
   .device {
     font-weight: 600;

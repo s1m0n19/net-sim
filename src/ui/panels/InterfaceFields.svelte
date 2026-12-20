@@ -97,7 +97,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    padding: 6px 6px 7px 8px;
+    padding: 6px 6px 7px var(--space-2);
     border-left: 3px dashed var(--muted);
     border-radius: 0 var(--radius) var(--radius) 0;
     background: var(--surface-2);
@@ -115,7 +115,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: var(--space-2);
   }
   /* Tutta la riga, tranne l'interruttore, apre e chiude: un bersaglio
      grande, senza l'aspetto di un pulsante. */
@@ -221,7 +221,7 @@
   .fields {
     display: grid;
     grid-template-columns: 6.2em minmax(0, 1fr);
-    gap: 5px 8px;
+    gap: 5px var(--space-2);
   }
   .fields[hidden] {
     display: none;

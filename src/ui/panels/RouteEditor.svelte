@@ -117,7 +117,7 @@
     list-style: none;
     display: grid;
     grid-template-columns: 1.4em minmax(0, 1fr) auto 22px;
-    column-gap: 8px;
+    column-gap: var(--space-2);
     font-family: var(--font-mono);
     font-size: var(--text-base);
     font-variant-numeric: tabular-nums;
@@ -209,7 +209,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin-top: 8px;
+    margin-top: var(--space-2);
     padding-left: 5px;
   }
   form[hidden] {
@@ -218,10 +218,10 @@
   form {
     display: grid;
     grid-template-columns: var(--label-width, 7em) minmax(0, 1fr);
-    gap: 6px 10px;
+    gap: 6px calc(var(--space-2) + 2px);
     align-items: center;
     margin-top: 4px;
-    padding: 8px 8px 10px;
+    padding: var(--space-2) var(--space-2) calc(var(--space-2) + 2px);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface-2);

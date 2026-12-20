@@ -37,7 +37,7 @@
   $effect(() => {
     const dependsOn = [preferences.scale, preferences.presenting, windowHeight, session.terminals.length];
     if (tabsRow === undefined || dependsOn.length === 0) return;
-    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-height")) || 52;
+    const bar = parseFloat(getComputedStyle(tabsRow).getPropertyValue("--bar-height")) || 44;
     chrome = bar * preferences.scale + tabsRow.getBoundingClientRect().height;
   });
 
@@ -223,7 +223,7 @@
     display: flex;
     align-items: flex-end;
     gap: 2px;
-    padding: 6px 10px 0;
+    padding: calc(var(--space-2) - 2px) calc(var(--space-2) + 2px) 0;
     border-bottom: 1px solid var(--line);
   }
   /* Le schede dei terminali: se sono troppe per la larghezza scorrono di
@@ -261,7 +261,7 @@
     cursor: pointer;
   }
   .name {
-    padding: 5px 12px;
+    padding: 5px var(--space-3);
     white-space: nowrap;
   }
   /* Il nome del dispositivo: lungo, si accorcia con i puntini. */

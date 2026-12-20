@@ -95,7 +95,7 @@
   .layer {
     border: 1px solid var(--muted);
     border-radius: var(--radius);
-    padding: 6px 8px 8px;
+    padding: 6px var(--space-2) var(--space-2);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -138,7 +138,7 @@
     margin: 0;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 10px;
+    column-gap: calc(var(--space-2) + 2px);
   }
   dt,
   dd {

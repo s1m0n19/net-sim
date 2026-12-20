@@ -300,7 +300,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    padding-inline: 14px;
+    padding-inline: calc(var(--space-2) + 6px);
     background: var(--surface);
     border-bottom: 1px solid var(--line);
     min-width: 0;
@@ -312,7 +312,7 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     flex: none;
     margin-right: 6px;
   }
@@ -331,10 +331,10 @@
   .project {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     min-width: 0;
     flex: 0 1 auto;
-    padding-left: 12px;
+    padding-left: var(--space-3);
     margin-right: 6px;
     border-left: 1px solid var(--line);
   }
@@ -398,7 +398,7 @@
   }
   .tag {
     flex: none;
-    padding: 2px 8px;
+    padding: 2px var(--space-2);
     border: 1px solid var(--accent);
     border-radius: 999px;
     color: var(--accent);
@@ -414,7 +414,7 @@
     justify-content: center;
     gap: 6px;
     height: var(--bar-control);
-    padding: 0 12px;
+    padding: 0 calc(var(--space-2) + 4px);
     border: 1px solid var(--line);
     border-radius: var(--radius-control);
     background: var(--surface);

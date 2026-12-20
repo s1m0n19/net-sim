@@ -165,7 +165,7 @@
     min-height: 0;
     overflow: auto;
     background: var(--surface-2);
-    padding: 8px 12px;
+    padding: var(--space-2) var(--space-3);
     font-size: 1em;
     cursor: text;
   }
@@ -194,9 +194,9 @@
   .off-notice {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    padding: 8px 12px;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-3);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface-2);

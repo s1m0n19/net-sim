@@ -38,16 +38,16 @@
   section {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding-top: 10px;
+    gap: var(--space-2);
+    padding-top: calc(var(--space-2) + 2px);
     border-top: 1px solid var(--line);
   }
   .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    min-height: 24px;
+    gap: var(--space-2);
+    min-height: calc(var(--space-2) + 16px);
   }
   h3 {
     margin: 0;
@@ -58,7 +58,7 @@
     letter-spacing: 0.06em;
   }
   .pin {
-    padding: 1px 8px;
+    padding: 1px var(--space-2);
     font-size: var(--text-small);
   }
   .tick {

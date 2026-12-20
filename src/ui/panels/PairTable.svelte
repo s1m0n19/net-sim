@@ -49,7 +49,7 @@
     font-variant-numeric: tabular-nums;
   }
   th {
-    padding: 0 8px 4px 0;
+    padding: 0 var(--space-2) 4px 0;
     border-bottom: 1px solid var(--muted);
     color: var(--muted);
     font-family: var(--font-ui);
@@ -58,7 +58,7 @@
     text-align: left;
   }
   td {
-    padding: 4px 8px 4px 0;
+    padding: 4px var(--space-2) 4px 0;
     border-bottom: 1px solid var(--line);
     overflow-wrap: anywhere;
   }

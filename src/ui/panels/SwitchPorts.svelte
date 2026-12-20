@@ -141,7 +141,7 @@
     list-style: none;
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr) minmax(0, 10em);
-    column-gap: 8px;
+    column-gap: var(--space-2);
   }
   .ports li {
     grid-column: 1 / -1;
@@ -221,7 +221,7 @@
     grid-column: 2 / -1;
     display: flex;
     flex-wrap: wrap;
-    gap: 0 10px;
+    gap: 0 calc(var(--space-2) + 2px);
     color: var(--muted);
     font-size: var(--text-small);
     font-weight: 600;
@@ -273,7 +273,7 @@
   /* Il testo del pulsante va a capo: in presentazione, ingrandito, il
      pannello è stretto. */
   .more {
-    margin-top: 8px;
+    margin-top: var(--space-2);
     justify-self: start;
     max-width: 100%;
     white-space: normal;

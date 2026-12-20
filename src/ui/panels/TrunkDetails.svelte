@@ -149,7 +149,7 @@
     flex-direction: column;
     gap: 6px;
     margin: 2px 0 4px;
-    padding: 6px 8px 8px;
+    padding: 6px var(--space-2) var(--space-2);
     border-left: 3px solid var(--accent);
     border-radius: 0 var(--radius) var(--radius) 0;
     background: var(--surface-2);
@@ -173,7 +173,7 @@
   .add {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 8px;
+    column-gap: var(--space-2);
     align-items: start;
   }
   .hint {
@@ -198,7 +198,7 @@
   .choices {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 12px;
+    gap: 2px var(--space-3);
   }
   .boxes {
     margin: 0;
@@ -206,7 +206,7 @@
     list-style: none;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(9em, 1fr));
-    gap: 0 10px;
+    gap: 0 calc(var(--space-2) + 2px);
   }
   /* Bersagli comodi anche con il dito: ogni scelta alta almeno 28 pixel.
      Un nome lungo va a capo tra le parole, o ai trattini, e la casella resta

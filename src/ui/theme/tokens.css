@@ -38,26 +38,28 @@
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --radius: 4px;
 
-  /* La scala dei caratteri (D-115): tre misure, e nessun testo sotto i
-     12 px. Testo e dati tecnici a 13 px, etichette, intestazioni delle
-     tabelle, titoli delle sezioni e metadati a 12, il titolo del pannello
-     a 16. I testi del disegno crescono con lo zoom e restano a parte. */
+  /* La scala dei caratteri (D-115, compattata con D-178): nessun testo
+     sotto i 12 px. Nell'editor testo, dati tecnici, etichette e metadati
+     sono tutti a 12 px, e la gerarchia la fanno peso, colore e maiuscole;
+     il titolo del pannello è a 14. La presentazione ha le sue misure, per
+     la lettura da lontano: le rimette App.svelte. I testi del disegno
+     crescono con lo zoom e restano a parte. */
   --text-small: 12px;
-  --text-base: 13px;
-  --text-title: 16px;
+  --text-base: 12px;
+  --text-title: 14px;
 
   /* Le spaziature che si ripetono: stretta, normale, tra sezioni. */
   --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
+  --space-2: 6px;
+  --space-3: 8px;
 
   /* Un controllo spento: attenuato allo stesso modo ovunque. */
   --disabled-opacity: 0.45;
 
   /* La barra in alto: la sua altezza, quella dei suoi controlli, il loro
      arrotondamento, e l'ombra dei menu che vi si aprono. */
-  --bar-height: 52px;
-  --bar-control: 34px;
+  --bar-height: 44px;
+  --bar-control: 30px;
   --radius-control: 6px;
   --shadow-menu: 0 8px 24px rgba(20, 30, 45, 0.14), 0 1px 3px rgba(20, 30, 45, 0.08);
   /* Ciò che galleggia sul disegno o sopra un pannello. I menu, che si

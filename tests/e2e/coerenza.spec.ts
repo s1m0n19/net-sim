@@ -48,13 +48,15 @@ for (const scheme of ["light", "dark"] as const) {
       });
       expect(small).toEqual([]);
 
-      // I titoli delle sezioni del pannello a 12 px, il titolo a 16, il testo a 13.
+      // Nell'editor, compatto (D-178): testo e titoli delle sezioni a 12 px,
+      // il titolo del pannello a 14, la barra in alto di 44.
       const sizes = await page.evaluate(() => ({
         body: getComputedStyle(document.body).fontSize,
         section: getComputedStyle(document.querySelector("aside section h3")!).fontSize,
         title: getComputedStyle(document.querySelector("aside header h2")!).fontSize,
+        bar: document.querySelector<HTMLElement>(".top")!.offsetHeight,
       }));
-      expect(sizes).toEqual({ body: "13px", section: "12px", title: "16px" });
+      expect(sizes).toEqual({ body: "12px", section: "12px", title: "14px", bar: 44 });
 
       // La sigla ARP degli eventi e il bordo dei campi, come li disegna il browser.
       const colors = await page.evaluate(() => {
@@ -70,6 +72,18 @@ for (const scheme of ["light", "dark"] as const) {
       });
       expect(contrast(colors.tagText, colors.tagBack)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(colors.border, colors.panel)).toBeGreaterThanOrEqual(3);
+
+      // In presentazione restano le misure provate in aula, prima
+      // dell'ingrandimento (D-178): 13 e 16 px, barra di 52, controlli di 34.
+      await page.getByRole("button", { name: "Presenta", exact: true }).click();
+      await device(page, "SW1").click();
+      await expect(page.locator("aside header h2")).toBeVisible();
+      const presented = await page.evaluate(() => {
+        const shell = getComputedStyle(document.querySelector(".shell")!);
+        const value = (name: string) => shell.getPropertyValue(name).trim();
+        return [shell.fontSize, value("--text-title"), value("--space-2"), value("--space-3"), value("--bar-height"), value("--bar-control")];
+      });
+      expect(presented).toEqual(["13px", "16px", "8px", "12px", "52px", "34px"]);
     });
   });
 }

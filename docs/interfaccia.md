@@ -55,7 +55,7 @@ Colonna, pannello laterale e fascia si aprono e si chiudono con lo stesso pulsan
 
 ### Barra in alto
 
-Alta 52 px, divisa in quattro gruppi (D-110):
+Alta 44 px (52 in presentazione, prima dell'ingrandimento: D-178), divisa in quattro gruppi (D-110):
 
 | Gruppo | Che cosa contiene |
 | --- | --- |
@@ -579,21 +579,21 @@ Sono i valori del bozzetto, ritoccati il 7 novembre 2026 per il contrasto (D-115
 
 ### Caratteri e misure
 
-Tre misure di carattere, in `theme/tokens.css` (D-115), e nessun testo dell'interfaccia sotto i 12 px:
+Tre token per i caratteri, in `theme/tokens.css` (D-115), e nessun testo dell'interfaccia sotto i 12 px. L'editor è compatto, per lasciare spazio alla rete; la presentazione tiene le misure più grandi provate in aula, che `App.svelte` rimette sotto `.presenting` e che il fattore di ingrandimento moltiplica (D-178):
 
-| Token | Misura | Per che cosa |
-| --- | --- | --- |
-| `--text-base` | 13 px | il testo, i campi, i dati tecnici (indirizzi, tabelle, terminale) |
-| `--text-small` | 12 px | etichette e metadati: titoli delle sezioni in maiuscoletto, intestazioni delle tabelle, sigle dei protocolli, pastiglie, scritte della colonna e della barretta, stato della simulazione |
-| `--text-title` | 16 px | il titolo del pannello laterale |
+| Token | Editor | Presentazione | Per che cosa |
+| --- | --- | --- | --- |
+| `--text-base` | 12 px | 13 px | il testo, i campi, i dati tecnici (indirizzi, tabelle, terminale) |
+| `--text-small` | 12 px | 12 px | etichette e metadati: titoli delle sezioni in maiuscoletto, intestazioni delle tabelle, sigle dei protocolli, pastiglie, scritte della colonna e della barretta, stato della simulazione |
+| `--text-title` | 14 px | 16 px | il titolo del pannello laterale |
 
-La base resta a 13 px: a 14 lo spazio per `255.255.255.252` nel campo di un'interfaccia scende da 26 a 11 px, e in presentazione al 200% su una finestra di 900×700 a 4 px. È troppo poco: il carattere è lo stesso ovunque, ma ogni sistema lo disegna un po' diverso, e su Linux un pixel di differenza ha già tagliato quell'indirizzo. I testi del disegno (nomi, indirizzi, tabelle appuntate) crescono con lo zoom e restano a parte, come il marchio. La presentazione ingrandisce tutto con il suo fattore.
+Nell'editor la base e le etichette hanno la stessa misura: la gerarchia la fanno il peso, il colore e le maiuscole dei titoli delle sezioni. In presentazione la base non sale oltre i 13 px: a 14 lo spazio per `255.255.255.252` nel campo di un'interfaccia, al 200% su una finestra di 900×700, scendeva a 4 px, e su Linux un pixel di differenza ha già tagliato quell'indirizzo. I testi del disegno (nomi, indirizzi, tabelle appuntate) crescono con lo zoom e restano a parte, come il marchio. La presentazione ingrandisce tutto con il suo fattore.
 
-Le altre misure condivise: le spaziature `--space-1` (4 px), `--space-2` (8 px) e `--space-3` (12 px); l'arrotondamento `--radius` (4 px) dei controlli, `--radius-control` (6 px) della barra in alto, `--radius-float` (8 px) di tutto ciò che galleggia (menu, barretta, barra della simulazione, righe dei messaggi, varianti della colonna); due ombre, `--shadow-menu` per i menu, che si aprono per un momento sopra tutto, e `--shadow-float`, più leggera, per i comandi che restano (barra della simulazione, zoom, messaggi, il pulsante Ultimi eventi); `--disabled-opacity` (0,45) per ogni controllo spento.
+Le altre misure condivise: le spaziature `--space-1` (4 px), `--space-2` (6 px, 8 in presentazione) e `--space-3` (8 px, 12 in presentazione), da cui dipendono anche i margini intermedi dei pannelli, con `calc`; l'altezza della barra in alto `--bar-height` (44 px, 52) e dei suoi pulsanti `--bar-control` (30 px, 34). Chi legge una di queste misure da TypeScript la legge da un elemento dentro `.shell`, non dalla radice, altrimenti in presentazione trova quella dell'editor. Poi l'arrotondamento `--radius` (4 px) dei controlli, `--radius-control` (6 px) della barra in alto, `--radius-float` (8 px) di tutto ciò che galleggia (menu, barretta, barra della simulazione, righe dei messaggi, varianti della colonna); due ombre, `--shadow-menu` per i menu, che si aprono per un momento sopra tutto, e `--shadow-float`, più leggera, per i comandi che restano (barra della simulazione, zoom, messaggi, il pulsante Ultimi eventi); `--disabled-opacity` (0,45) per ogni controllo spento.
 
 ### Pulsanti
 
-Ogni famiglia ha le sue misure: i pulsanti della barra in alto (`.tb`, 34 px), quelli della barretta (40 px nell'editor, 50 px per l'ingrandimento in presentazione, D-127) e quelli dei pannelli e della barra della simulazione (`.btn`) non hanno la stessa grandezza, perché stanno in posti diversi. Dentro una famiglia, gli stati sono gli stessi (D-115):
+Ogni famiglia ha le sue misure: i pulsanti della barra in alto (`.tb`, 30 px; 34 in presentazione, prima dell'ingrandimento), quelli della barretta (40 px nell'editor, 50 px per l'ingrandimento in presentazione, D-127) e quelli dei pannelli e della barra della simulazione (`.btn`) non hanno la stessa grandezza, perché stanno in posti diversi. Dentro una famiglia, gli stati sono gli stessi (D-115):
 
 | Stato | Come si vede |
 | --- | --- |

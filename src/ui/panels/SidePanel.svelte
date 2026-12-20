@@ -217,12 +217,12 @@
     --label-width: 7em;
     background: var(--surface);
     border-left: 1px solid var(--line);
-    padding: 12px;
+    padding: var(--space-3) calc(var(--space-2) + 4px);
     min-width: 0;
     overflow: auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: calc(var(--space-2) + 2px);
   }
   /* L'intestazione: il nome grande, sotto il tipo e gli stati. */
   header {
@@ -280,7 +280,7 @@
     display: grid;
     grid-template-columns: var(--label-width) minmax(0, 1fr);
     align-items: baseline;
-    gap: 6px 10px;
+    gap: 6px calc(var(--space-2) + 2px);
   }
   dt,
   .label {
@@ -300,7 +300,7 @@
   .interfaces {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
   }
   ul {
     margin: 0;
@@ -310,7 +310,7 @@
   /* Chiuso: una striscia sottile, come la colonna dei dispositivi. */
   aside.closed {
     width: 26px;
-    padding: 10px 2px;
+    padding: calc(var(--space-2) + 2px) 2px;
     align-items: center;
   }
   /* La freccia sta nell'angolo in alto, accanto al titolo: nello stesso

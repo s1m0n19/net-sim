@@ -98,8 +98,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 8px 12px;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
     background: var(--surface);
     border-bottom: 2px solid var(--down);
   }
@@ -118,6 +118,15 @@
      due quinti della larghezza: il disegno resta la parte più grande anche
      su uno schermo stretto (D-112). */
   .presenting {
+    /* Le misure provate in aula, più grandi di quelle dell'editor (D-178),
+       che il fattore di ingrandimento moltiplica. */
+    --text-base: 13px;
+    --text-title: 16px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --bar-height: 52px;
+    --bar-control: 34px;
+    font-size: var(--text-base);
     grid-template-rows: calc(var(--bar-height) * var(--ui-scale)) auto minmax(0, 1fr) auto;
   }
   .presenting > :global(aside:not(.closed)) {

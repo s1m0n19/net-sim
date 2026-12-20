@@ -302,14 +302,14 @@
 
 <style>
   aside {
-    width: 84px;
+    width: 76px;
     box-sizing: border-box;
     background: var(--surface);
     border-right: 1px solid var(--line);
-    padding: 10px 8px;
+    padding: 8px 6px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
   }
   aside.closed {
     width: 26px;
@@ -325,10 +325,10 @@
   .column {
     height: 100%;
     box-sizing: border-box;
-    padding: 10px 8px;
+    padding: 8px 6px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
   }
   @container palette (max-height: 560px) {
     .column {
@@ -411,7 +411,7 @@
     border-radius: var(--radius);
     background: var(--surface-2);
     color: var(--ink);
-    padding: 6px 2px 4px;
+    padding: 5px 2px 3px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -459,8 +459,8 @@
     transform: rotate(45deg);
   }
   .tile svg {
-    width: 34px;
-    height: 28px;
+    width: 30px;
+    height: 25px;
   }
   .with-menu {
     position: relative;
